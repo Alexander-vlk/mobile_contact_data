@@ -1,14 +1,13 @@
 package com.example.contact_data
 
 import android.os.Bundle
-import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import com.example.contact_data.databinding.ActivityEditBinding
 
 class EditActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityEditBinding
-    private val viewModel: SharedViewModel by viewModels()
+    private val viewModel = ViewModelHolder.sharedViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,8 +33,10 @@ class EditActivity : AppCompatActivity() {
                 binding.etEmail.text.toString()
             )
 
-            if (isEdit) viewModel.updateContact(contact)
-            else viewModel.addContact(contact)
+            if (isEdit)
+                viewModel.updateContact(contact)
+            else
+                viewModel.addContact(contact)
 
             finish()
         }
